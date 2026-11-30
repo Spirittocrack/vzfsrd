@@ -1,0 +1,160 @@
+# Who plays, and under which rules. Edit this file to add an agent.
+
+universe = ["BTC", "ETH", "SOL", "HYPE", "XRP", "DOGE", "BNB", "LINK"]
+
+[rules]
+start_equity = 10000.0
+taker_fee = 0.00045   # Hyperliquid base taker fee
+slippage = 0.0002     # 2 basis points per fill
+max_gross = 2.0       # total exposure cap, as a multiple of equity
+max_per_coin = 1.0
+band = 0.02           # ignore weight changes smaller than 2 percent of equity
+
+# ---------- benchmarks ----------
+[[agent]]
+id = "hodl-btc"
+label = "Buy and hold BTC"
+kind = "hodl_btc"
+group = "benchmark"
+every_hours = 24
+
+[[agent]]
+id = "cash"
+label = "Do nothing"
+kind = "cash"
+group = "benchmark"
+every_hours = 24
+
+[[agent]]
+id = "basket"
+label = "Equal weight basket"
+kind = "basket"
+group = "benchmark"
+every_hours = 168
+
+[[agent]]
+id = "coin-flip"
+label = "Coin flip monkey"
+kind = "coin_flip"
+group = "benchmark"
+every_hours = 4
+
+# ---------- simple rules ----------
+[[agent]]
+id = "momentum"
+label = "7 day momentum"
+kind = "momentum"
+group = "rule"
+every_hours = 4
+
+[[agent]]
+id = "mean-reversion"
+label = "24h mean reversion"
+kind = "mean_reversion"
+group = "rule"
+every_hours = 4
+
+[[agent]]
+id = "funding-carry"
+label = "Funding carry"
+kind = "funding_carry"
+group = "rule"
+every_hours = 4
+
+[[agent]]
+id = "btc-trend"
+label = "BTC trend"
+kind = "btc_trend"
+group = "rule"
+every_hours = 24
+
+# ---------- evolution ----------
+# Holds every other agent in proportion to its wealth. Survival of the fittest, as a portfolio.
+
+[[agent]]
+id = "darwin"
+label = "Darwin"
+kind = "darwin"
+group = "meta"
+every_hours = 1
+
+# ---------- community agents ----------
+# One file in the agents folder each. See CONTRIBUTING.md.
+
+[[agent]]
+id = "buy-the-dip"
+label = "Buy the dip"
+kind = "file"
+file = "agents/buy_the_dip.py"
+group = "community"
+author = "adensvaz"
+every_hours = 1
+
+# ---------- AI models ----------
+# An AI agent joins the board the first time its key is present.
+# Add the key as a GitHub Actions secret. It never touches the repository.
+
+[[agent]]
+id = "claude-sonnet"
+label = "Claude Sonnet 5.5"
+kind = "llm"
+group = "llm"
+provider = "anthropic"          # needs the ANTHROPIC_API_KEY secret
+model = "claude-sonnet-5-5"
+every_hours = 4
+
+[[agent]]
+id = "claude-haiku"
+label = "Claude Haiku 5.5"
+kind = "llm"
+group = "llm"
+provider = "anthropic"
+model = "claude-haiku-5-5"
+every_hours = 4
+
+# Same model, different instructions. Does the prompt matter more than the model?
+
+[[agent]]
+id = "claude-sonnet-cautious"
+label = "Claude Sonnet, cautious"
+kind = "llm"
+group = "llm"
+provider = "anthropic"
+model = "claude-sonnet-5-5"
+persona = "Protect capital first. Stay small, prefer cash when unsure, and trade rarely."
+every_hours = 4
+
+[[agent]]
+id = "claude-sonnet-aggressive"
+label = "Claude Sonnet, aggressive"
+kind = "llm"
+group = "llm"
+provider = "anthropic"
+model = "claude-sonnet-5-5"
+persona = "Maximise return. Use the full exposure limit when you have a view, long or short."
+every_hours = 4
+
+# To show what a model costs, add its price per million tokens to its entry:
+# usd_per_mtok_in = 0.0
+# usd_per_mtok_out = 0.0
+
+# More models through OpenRouter or OpenAI. Remove the leading # signs and
+# set the model name to one your key can call.
+#
+# [[agent]]
+# id = "gpt"
+# label = "GPT"
+# kind = "llm"
+# group = "llm"
+# provider = "openai"            # needs the OPENAI_API_KEY secret
+# model = "YOUR_MODEL_NAME"
+# every_hours = 4
+#
+# [[agent]]
+# id = "gemini"
+# label = "Gemini"
+# kind = "llm"
+# group = "llm"
+# provider = "openrouter"        # needs the OPENROUTER_API_KEY secret
+# model = "YOUR_MODEL_NAME"
+# every_hours = 4
